@@ -9,6 +9,8 @@ static void run_ops() {
     count_sophie_germain_primes();
     compute_max_product_subarray();
     remove_minimum_invalid_parentheses();
+    simulate_baseball_score_stack();
+    minimum_in_rotated_sorted();
 }
 
 int main() {

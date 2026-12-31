@@ -61,3 +61,32 @@ void remove_minimum_invalid_parentheses() {
     int result = removals;
     (void)result;
 }
+
+void simulate_baseball_score_stack() {
+    std::vector<std::string> ops = {"5", "2", "C", "D", "+", "7", "+", "D"};
+    std::vector<int> scores;
+    for (const std::string& op : ops) {
+        std::size_t n = scores.size();
+        if (op == "C") { if (n) scores.pop_back(); }
+        else if (op == "D") { if (n) scores.push_back(2 * scores.back()); }
+        else if (op == "+") { if (n >= 2) scores.push_back(scores[n - 1] + scores[n - 2]); }
+        else scores.push_back(std::stoi(op));
+    }
+    int result = 0;
+    for (int s : scores) result += s;
+    (void)result;
+}
+
+void minimum_in_rotated_sorted() {
+    std::vector<int> rot = {11, 13, 15, 17, 2, 5, 6, 8};
+    std::size_t lo = 0, hi = rot.size() - 1;
+    while (lo < hi) {
+        std::size_t mid = lo + (hi - lo) / 2;
+        if (rot[mid] > rot[hi]) lo = mid + 1;
+        else hi = mid;
+    }
+    std::size_t rotation_count = lo;
+    int minimum = rot[lo];
+    (void)rotation_count;
+    (void)minimum;
+}
