@@ -1,0 +1,19 @@
+#include "bright_prism.hh"
+
+extern "C" int bright_hollow();
+extern "C" void prime_ripple();
+extern "C" void placid_delta();
+
+static void run_ops() {
+    multiply_four_by_four_matrices();
+    count_sophie_germain_primes();
+    compute_max_product_subarray();
+    remove_minimum_invalid_parentheses();
+}
+
+int main() {
+    run_ops();
+    prime_ripple();
+    placid_delta();
+    return bright_hollow();
+}
