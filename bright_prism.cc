@@ -1,22 +1,5 @@
 #include "bright_prism.hh"
 
-void multiply_four_by_four_matrices() {
-    std::vector<std::vector<long long>> a(4, std::vector<long long>(4)), b(4, std::vector<long long>(4));
-    for (int i = 0; i < 4; ++i)
-        for (int j = 0; j < 4; ++j) {
-            a[i][j] = (i * 4 + j) % 5 - 2;
-            b[i][j] = (i + 2 * j) % 7 - 3;
-        }
-    long long diag_product_sum = 0;
-    for (int i = 0; i < 4; ++i) {
-        long long acc = 0;
-        for (int k = 0; k < 4; ++k) acc += a[i][k] * b[k][i];
-        diag_product_sum += acc;
-    }
-    long long result = diag_product_sum;
-    (void)result;
-}
-
 void count_sophie_germain_primes() {
     auto prime = [](int x) {
         if (x < 2) return false;
