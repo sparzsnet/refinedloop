@@ -11,6 +11,8 @@ static void run_ops() {
     remove_minimum_invalid_parentheses();
     simulate_baseball_score_stack();
     minimum_in_rotated_sorted();
+    check_hankel_matrix();
+    count_binary_substrings_groups();
 }
 
 int main() {

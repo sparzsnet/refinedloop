@@ -90,3 +90,32 @@ void minimum_in_rotated_sorted() {
     (void)rotation_count;
     (void)minimum;
 }
+
+void check_hankel_matrix() {
+    int m[3][4] = {{1, 2, 3, 4}, {2, 3, 4, 5}, {3, 4, 5, 7}};
+    int mismatches = 0;
+    for (int r = 0; r < 3; ++r)
+        for (int c = 0; c < 4; ++c) {
+            int anti_index = r + c;
+            int first = anti_index < 4 ? m[0][anti_index] : m[anti_index - 3][3];
+            if (m[r][c] != first) mismatches++;
+        }
+    int result = mismatches;
+    (void)result;
+}
+
+void count_binary_substrings_groups() {
+    std::string s = "00110011";
+    int prev_group = 0, cur_group = 1, total = 0;
+    for (std::size_t i = 1; i < s.size(); ++i) {
+        if (s[i] == s[i - 1]) {
+            ++cur_group;
+        } else {
+            total += prev_group < cur_group ? prev_group : cur_group;
+            prev_group = cur_group;
+            cur_group = 1;
+        }
+    }
+    total += prev_group < cur_group ? prev_group : cur_group;
+    (void)total;
+}
