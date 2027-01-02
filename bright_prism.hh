@@ -8,3 +8,5 @@ void simulate_baseball_score_stack();
 void minimum_in_rotated_sorted();
 void check_hankel_matrix();
 void count_binary_substrings_groups();
+void multiply_four_by_four_matrices();
+void sieve_primes_up_to_limit();

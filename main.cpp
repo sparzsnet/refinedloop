@@ -12,6 +12,8 @@ static void run_ops() {
     minimum_in_rotated_sorted();
     check_hankel_matrix();
     count_binary_substrings_groups();
+    multiply_four_by_four_matrices();
+    sieve_primes_up_to_limit();
 }
 
 int main() {

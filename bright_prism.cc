@@ -102,3 +102,32 @@ void count_binary_substrings_groups() {
     total += prev_group < cur_group ? prev_group : cur_group;
     (void)total;
 }
+
+void multiply_four_by_four_matrices() {
+    std::vector<std::vector<long long>> a(4, std::vector<long long>(4)), b(4, std::vector<long long>(4));
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) {
+            a[i][j] = (i * 4 + j) % 5 - 2;
+            b[i][j] = (i + 2 * j) % 7 - 3;
+        }
+    long long diag_product_sum = 0;
+    for (int i = 0; i < 4; ++i) {
+        long long acc = 0;
+        for (int k = 0; k < 4; ++k) acc += a[i][k] * b[k][i];
+        diag_product_sum += acc;
+    }
+    long long result = diag_product_sum;
+    (void)result;
+}
+
+void sieve_primes_up_to_limit() {
+    const int limit = 200;
+    std::vector<char> composite(limit + 1, 0);
+    for (int p = 2; p * p <= limit; ++p) {
+        if (composite[static_cast<std::size_t>(p)]) continue;
+        for (int m = p * p; m <= limit; m += p) composite[static_cast<std::size_t>(m)] = 1;
+    }
+    int primes = 0;
+    for (int i = 2; i <= limit; ++i) primes += composite[static_cast<std::size_t>(i)] ? 0 : 1;
+    (void)primes;
+}
